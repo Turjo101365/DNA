@@ -1,3 +1,63 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/banner-dark.svg">
+  <img alt="Human Bio-Simulator 3D: Touchless anatomy and DNA, right in the browser." src="docs/brand/banner-light.svg" width="100%">
+</picture>
+
+**A browser-native 3D biology simulator controlled by hand gestures.** MediaPipe tracks 21 hand landmarks on-device to rotate, zoom and freeze Three.js models of the heart, brain, lungs, gut and an uncoiling DNA helix, with live vital telemetry and a local Ollama assistant — in English and Bangla.
+
+![Three.js: WebGL 2](https://img.shields.io/badge/Three.js-WebGL%202-1F1214?logo=threedotjs) ![MediaPipe: WASM](https://img.shields.io/badge/MediaPipe-WASM-1F1214?logo=google) ![React: 18](https://img.shields.io/badge/React-18-1F1214?logo=react) ![Ollama: local AI](https://img.shields.io/badge/Ollama-local%20AI-1F1214?logo=ollama)
+
+|  |  |
+| --- | --- |
+| **Live app** | <https://human-bio-simulator-dna.onrender.com> (allow the webcam for gestures) |
+| **Repository** | https://github.com/Turjo101365/dna |
+
+<p align="center">
+  <img src="docs/screens/overview.webp" width="1200" alt="Bio-Simulator: a 3D heart with gesture guide and heart telemetry panels">
+</p>
+
+**Contents:** [In 30 seconds](#in-30-seconds) · [How it works](#how-it-works) · [Limitations](#limitations) · [Team](#team) · [Full technical documentation](#full-technical-documentation)
+
+## In 30 seconds
+
+- **The problem.** Textbooks and plastic models cannot show how organs move, and most 3D viewers are mouse-only and cloud-dependent.
+- **What we built.** Five animated systems with a gesture engine, raycast inspector and vital-sign HUD.
+- **How we use AI.** Vision runs on-device (WASM); an optional local Ollama model answers questions using the live telemetry.
+- **Where it stands.** Live; works with any webcam. No video leaves the device.
+
+## How it works
+
+```mermaid
+flowchart LR
+  W["Webcam"] --> M["MediaPipe Hands<br/>21 landmarks · WASM"]
+  M --> G["Gesture engine<br/>rotate · zoom · freeze"]
+  G --> T["Three.js scenes<br/>heart · brain · lungs · gut · DNA"]
+  T --> H["Telemetry HUD"]
+  H --> O["Ollama assistant<br/>(optional, local)"]
+```
+
+## Limitations
+
+- An educational visualisation, not a clinical tool; physiological values are illustrative.
+- The AI assistant needs Ollama running locally.
+
+## Team
+
+| Name | Role | GitHub |
+| --- | --- | --- |
+| Tanmoy Chowdhury Turjo | Architecture, computer vision, 3D models, localisation | [@Turjo101365](https://github.com/Turjo101365) |
+
+## Licence
+
+No licence file has been added yet; all rights reserved by the authors until one is.
+
+## Full technical documentation
+
+The complete original write-up — architecture, API reference, configuration and design notes — is kept below unchanged.
+
+<details>
+<summary><b>Open the full documentation</b></summary>
+
 # 🧬 Human Bio-Simulator 3D — Real-Time Anatomy & Genomic Computer Vision Platform
 
 [![React](https://img.shields.io/badge/React-18.3-blue.svg?logo=react&logoColor=white)](https://react.dev/)
@@ -411,3 +471,9 @@ The Vite development server automatically proxies requests from `/api/ollama` to
 ## License
 
 This project is licensed under the [MIT License](LICENSE) — feel free to use, modify, and build upon it for educational and non-commercial research purposes.
+
+</details>
+
+---
+
+<p align="center"><sub>Part of <a href="https://github.com/Turjo101365">Tanmoy Chowdhury Turjo</a>’s portfolio · <a href="https://turjo-portfolio.onrender.com">turjo-portfolio.onrender.com</a></sub></p>
