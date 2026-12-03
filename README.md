@@ -16,7 +16,7 @@
   <img src="docs/screens/overview.webp" width="1200" alt="Bio-Simulator: a 3D heart with gesture guide and heart telemetry panels">
 </p>
 
-**Contents:** [In 30 seconds](#in-30-seconds) · [How it works](#how-it-works) · [Limitations](#limitations) · [Team](#team) · [Full technical documentation](#full-technical-documentation)
+**Contents:** [In 30 seconds](#in-30-seconds) · [How it works](#how-it-works) · [Screenshots](#screenshots) · [Limitations](#limitations) · [Team](#team) · [Full technical documentation](#full-technical-documentation)
 
 ## In 30 seconds
 
@@ -35,6 +35,16 @@ flowchart LR
   T --> H["Telemetry HUD"]
   H --> O["Ollama assistant<br/>(optional, local)"]
 ```
+
+## Screenshots
+
+Every page, one picture each. Captured from a local run (`npm run dev`); no webcam was attached, so the camera panel shows offline.
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/heart.webp" alt="Heart"><br><sub><b>Heart</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/brain.webp" alt="Brain"><br><sub><b>Brain</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/lungs.webp" alt="Lungs"><br><sub><b>Lungs</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/viscera.webp" alt="Digestive &amp; renal"><br><sub><b>Digestive &amp; renal</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/dna.webp" alt="DNA helix"><br><sub><b>DNA helix</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/bangla.webp" alt="Bangla interface"><br><sub><b>Bangla interface</b></sub></td></tr>
+</table>
 
 ## Limitations
 
