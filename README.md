@@ -103,6 +103,10 @@ public/wasm/        MediaPipe WebAssembly binaries
 
 No licence file has been added yet; all rights reserved by the authors until one is.
 
+## Acknowledgements
+
+Hand tracking uses Google MediaPipe; 3D rendering uses Three.js. Physiological values are illustrative, for teaching only.
+
 ---
 
 <p align="center"><sub>Part of <a href="https://github.com/Turjo101365">Tanmoy Chowdhury Turjo</a>’s portfolio · <a href="https://turjo-portfolio.onrender.com">turjo-portfolio.onrender.com</a></sub></p>
