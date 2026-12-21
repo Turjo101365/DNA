@@ -216,3 +216,14 @@ Optional AI assistant: install Ollama and run `ollama run llama3.2:3b`; the dev 
 ---
 
 <p align="center"><sub>Part of <a href="https://github.com/Turjo101365">Tanmoy Chowdhury Turjo</a>’s portfolio · <a href="https://turjo-portfolio.onrender.com">turjo-portfolio.onrender.com</a></sub></p>
+
+## Docker
+
+GitHub Actions (`.github/workflows/docker-publish.yml`) builds the image on every push and pushes `<dockerhub-user>/dna` to Docker Hub from `main` and from `v*` tags.
+
+```bash
+docker run -p 8080:8080 <dockerhub-user>/dna      # then open http://localhost:8080
+docker build -t dna .                              # build it yourself
+```
+
+The image serves the built site with nginx. The AI assistant has no Ollama proxy inside the container, so it uses its built-in offline answers; run `npm run dev` with Ollama for model answers.
