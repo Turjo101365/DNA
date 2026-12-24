@@ -62,6 +62,7 @@ Two rules hold everywhere: **video never leaves the browser** (tracking runs in 
 - **AI assistant:** a context-aware chat that knows the current organ and its telemetry; local Ollama, with offline fallback answers.
 - **Bilingual:** English ⇄ Bangla interface and assistant.
 - **Labels:** the name of every part beside the model, with a line that follows it while it turns.
+- **Voice:** say "show the lungs", "zoom in", "show labels" or "ফুসফুস দেখাও" (English and Bangla).
 - **Quiz:** find the named part in the 3D model; a hint after two wrong tries, and the parts to practise at the end (English and Bangla).
 - **Also works without a webcam:** mouse, touch and keyboard shortcuts.
 
@@ -163,7 +164,7 @@ Dividing by hand size keeps gestures working at any distance from the camera.
 | Check | Command | Result |
 |---|---|---|
 | Production build (12 Dec 2026) | `npm run build` | Pass |
-| Unit tests (24 Dec 2026) | `npm test` | 53 pass: gesture detector, 3D controls, models and parts, quiz, Ollama streaming, translations |
+| Unit tests (24 Dec 2026) | `npm test` | 109 pass: gesture detector, 3D controls, models and parts, labels, voice commands, quiz, Ollama streaming, translations |
 | Lint (24 Dec 2026) | `npm run lint` | 0 errors |
 | Live app | Open the Render URL | Heart, brain, lungs, visceral, DNA and Bangla views load |
 
@@ -201,10 +202,12 @@ Optional AI assistant: install Ollama and run `ollama run llama3.2:3b`; the dev 
 - An educational visualisation, not a clinical tool; physiological values are illustrative.
 - The AI assistant needs Ollama running locally for model answers.
 - Gestures need decent light and one or two clearly visible hands.
+- Voice control needs a browser with speech recognition, such as Chrome, Edge or Safari; the button is not shown in others.
 
 ## Security and privacy
 
 - Webcam frames are processed in browser memory only; no video, images or landmarks are sent anywhere.
+- The microphone is off until you press **Voice**. The browser does the speech recognition, and some, Chrome among them, send the sound to their own service for it.
 - The AI assistant talks to a local Ollama server, not a cloud API.
 
 ## Credits
