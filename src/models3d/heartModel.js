@@ -224,15 +224,18 @@ export function createBeatingHeart(interactiveMeshes = []) {
   // 3 Brachiocephalic Arch Branches
   const branchGeo = new THREE.CylinderGeometry(0.1, 0.12, 0.7, 12);
   const b1 = new THREE.Mesh(branchGeo, aortaMat);
+  registerHeartPart(b1, 'Aorta_Arch');
   b1.position.set(-0.2, 2.65, 0.05);
   b1.rotation.z = -0.15;
   aortaGroup.add(b1);
 
   const b2 = new THREE.Mesh(branchGeo, aortaMat);
+  registerHeartPart(b2, 'Aorta_Arch');
   b2.position.set(-0.45, 2.7, -0.08);
   aortaGroup.add(b2);
 
   const b3 = new THREE.Mesh(branchGeo, aortaMat);
+  registerHeartPart(b3, 'Aorta_Arch');
   b3.position.set(-0.7, 2.65, -0.2);
   b3.rotation.z = 0.15;
   aortaGroup.add(b3);
@@ -259,14 +262,16 @@ export function createBeatingHeart(interactiveMeshes = []) {
     new THREE.Vector3(-0.7, 1.75, -0.1),
     new THREE.Vector3(-1.4, 1.6, -0.4)
   );
-  pulmonaryGroup.add(new THREE.Mesh(new THREE.TubeGeometry(leftPaCurve, 12, 0.22, 12, false), pulmonaryMat));
+  const leftPaMesh = new THREE.Mesh(new THREE.TubeGeometry(leftPaCurve, 12, 0.22, 12, false), pulmonaryMat);
+  pulmonaryGroup.add(registerHeartPart(leftPaMesh, 'Pulmonary_Trunk'));
 
   const rightPaCurve = new THREE.QuadraticBezierCurve3(
     new THREE.Vector3(-0.15, 1.7, 0.1),
     new THREE.Vector3(0.5, 1.75, -0.2),
     new THREE.Vector3(1.3, 1.6, -0.5)
   );
-  pulmonaryGroup.add(new THREE.Mesh(new THREE.TubeGeometry(rightPaCurve, 12, 0.22, 12, false), pulmonaryMat));
+  const rightPaMesh = new THREE.Mesh(new THREE.TubeGeometry(rightPaCurve, 12, 0.22, 12, false), pulmonaryMat);
+  pulmonaryGroup.add(registerHeartPart(rightPaMesh, 'Pulmonary_Trunk'));
 
   heartGroup.add(pulmonaryGroup);
 
@@ -282,6 +287,7 @@ export function createBeatingHeart(interactiveMeshes = []) {
 
   const ivcGeo = new THREE.CylinderGeometry(0.32, 0.3, 1.2, 16);
   const ivcMesh = new THREE.Mesh(ivcGeo, venaCavaMat);
+  registerHeartPart(ivcMesh, 'Vena_Cava');
   ivcMesh.position.set(1.05, -1.1, -0.5);
   vcGroup.add(ivcMesh);
 

@@ -213,6 +213,7 @@ export function createNeuralBrain(interactiveMeshes = []) {
   const ponsGeo = new THREE.SphereGeometry(0.48, 16, 16);
   ponsGeo.scale(0.9, 0.75, 1.1);
   const pons = new THREE.Mesh(ponsGeo, brainstemMaterial);
+  registerBrainPart(pons, 'Brainstem');
   pons.position.set(0, -0.95, -0.15);
   brainstemGroup.add(pons);
 

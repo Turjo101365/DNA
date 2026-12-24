@@ -2,11 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { Info, Sparkles, Activity } from 'lucide-react';
-import { createBeatingHeart, HEART_ANATOMY_INFO } from '../models3d/heartModel';
-import { createNeuralBrain, BRAIN_ANATOMY_INFO } from '../models3d/brainModel';
-import { createRespiratoryLungs, LUNGS_ANATOMY_INFO } from '../models3d/lungsModel';
-import { createVisceralOrgans, VISCERAL_ANATOMY_INFO } from '../models3d/visceralModel';
-import { createProceduralDNA, DNA_ANATOMY_INFO } from '../models3d/dnaModel';
+import { createBeatingHeart } from '../models3d/heartModel';
+import { createNeuralBrain } from '../models3d/brainModel';
+import { createRespiratoryLungs } from '../models3d/lungsModel';
+import { createVisceralOrgans } from '../models3d/visceralModel';
+import { createProceduralDNA } from '../models3d/dnaModel';
+import { partOf } from '../anatomy/parts';
 import { TRANSLATIONS } from '../i18n/translations';
 import { AnatomyCard } from './anatomy/AnatomyCard.jsx';
 
@@ -200,21 +201,7 @@ export default function AnatomyViewer({
       const intersects = raycaster.intersectObjects(visibleCandidates, true);
 
       if (intersects.length > 0) {
-        const obj = intersects[0].object;
-        const u = obj.userData || {};
-
-        let info = null;
-        if (u.boneKey && HEART_ANATOMY_INFO[u.boneKey]) {
-          info = HEART_ANATOMY_INFO[u.boneKey];
-        } else if (u.boneKey && BRAIN_ANATOMY_INFO[u.boneKey]) {
-          info = BRAIN_ANATOMY_INFO[u.boneKey];
-        } else if (u.boneKey && LUNGS_ANATOMY_INFO[u.boneKey]) {
-          info = LUNGS_ANATOMY_INFO[u.boneKey];
-        } else if (u.boneKey && VISCERAL_ANATOMY_INFO[u.boneKey]) {
-          info = VISCERAL_ANATOMY_INFO[u.boneKey];
-        } else if (u.baseType && DNA_ANATOMY_INFO[u.baseType]) {
-          info = DNA_ANATOMY_INFO[u.baseType];
-        }
+        const info = partOf(intersects[0].object)?.info;
 
         if (info) {
           setHoveredData({
