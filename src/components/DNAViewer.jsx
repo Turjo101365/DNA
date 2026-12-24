@@ -45,17 +45,13 @@ const BASE_PAIR_INFO = {
 export default function DNAViewer({
   controls,
   useGlbModel = true,
-  onModelToggle,
-  onReset,
-  handData = null,
-  isCameraActive = true
+  handData = null
 }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const [activeBase, setActiveBase] = useState(null);
   const [handCursor, setHandCursor] = useState(null);
   const [modelLoading, setModelLoading] = useState(false);
-  const [dnaStats, setDnaStats] = useState({ basePairs: 36, lengthNm: '12.2 nm' });
 
   // Keep handData updated in a ref so Three.js render loop accesses it without re-mounting
   const handDataRef = useRef(handData);

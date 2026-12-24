@@ -17,7 +17,6 @@ export default function GestureStatus({
   currentGesture = GESTURES.NONE,
   confidence = 0,
   handsCount = 0,
-  isCameraActive = true,
   activeOrgan = 'HEART',
   theme = 'dark',
   language = 'en'

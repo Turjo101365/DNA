@@ -61,14 +61,6 @@ export function createNeuralBrain(interactiveMeshes = []) {
   const brainGroup = new THREE.Group();
   brainGroup.name = 'Human_Brain_Neural_System';
 
-  // Realistic cerebral cortical shader material with glowing sulci fissures
-  const cortexMaterial = new THREE.MeshStandardMaterial({
-    color: 0xc084fc,
-    roughness: 0.45,
-    metalness: 0.15,
-    emissive: 0x3b0764,
-    emissiveIntensity: 0.5
-  });
 
   const frontalMaterial = new THREE.MeshStandardMaterial({
     color: 0x9333ea,

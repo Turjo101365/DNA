@@ -20,7 +20,6 @@ export default function OrganTelemetryBar({
   onBrainWaveModeChange,
   lungBreathRate = 16,
   onLungBreathRateChange,
-  dnaUnwind = 0,
   onDnaUnwindToggle,
   theme = 'dark',
   language = 'en'
