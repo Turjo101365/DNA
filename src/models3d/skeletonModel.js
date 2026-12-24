@@ -251,7 +251,7 @@ export const SKELETON_ANATOMY_INFO = {
  * Creates an anatomically authentic, museum-grade Human Skeleton model in Three.js
  * featuring all 206 individual human bones.
  */
-export function createHumanSkeleton(interactiveMeshes = [], renderStyle = 'REALISTIC') {
+export function createHumanSkeleton(interactiveMeshes = []) {
   const skeletonGroup = new THREE.Group();
   skeletonGroup.name = 'Human_Skeleton_206_Bones_System';
 
@@ -627,10 +627,8 @@ export function createHumanSkeleton(interactiveMeshes = [], renderStyle = 'REALI
   const ribsGroup = new THREE.Group();
 
   for (let i = 0; i < 12; i++) {
-    const pairIndex = i + 1;
     const y = 2.15 - i * 0.17;
     const isFloating = i >= 10; // Ribs 11 & 12
-    const isFalse = i >= 7 && i < 10; // Ribs 8, 9, 10
 
     // Curvature width and anteroposterior barrel chest depth
     const barrel = Math.sin((i / 11) * Math.PI);
@@ -800,7 +798,6 @@ export function createHumanSkeleton(interactiveMeshes = [], renderStyle = 'REALI
 
     // 1. 8 Carpal Bones in 2 rows
     const carpalGroup = new THREE.Group();
-    const carpalNames = ['Scaphoid', 'Lunate', 'Triquetrum', 'Pisiform', 'Trapezium', 'Trapezoid', 'Capitate', 'Hamate'];
     for (let c = 0; c < 8; c++) {
       const row = c < 4 ? 0 : 1;
       const col = c % 4;
