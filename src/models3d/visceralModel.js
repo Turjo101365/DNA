@@ -348,7 +348,8 @@ export function createVisceralOrgans(interactiveMeshes = []) {
   };
 
   visceraGroup.position.set(0, 0.4, 0);
-  visceraGroup.scale.set(1.4, 1.4, 1.4);
+  // The parts above are placed with the body's right at +x; seen from the front it is on the viewer's left
+  visceraGroup.scale.set(-1.4, 1.4, 1.4);
 
   return visceraGroup;
 }

@@ -400,7 +400,8 @@ export function createRespiratoryLungs(interactiveMeshes = []) {
   };
 
   lungsGroup.position.set(0, 0, 0);
-  lungsGroup.scale.set(1.4, 1.4, 1.4);
+  // The parts above are placed with the body's right at +x; seen from the front it is on the viewer's left
+  lungsGroup.scale.set(-1.4, 1.4, 1.4);
 
   return lungsGroup;
 }
