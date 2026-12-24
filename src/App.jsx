@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { Globe } from 'lucide-react';
+import { Tag } from 'lucide-react';
 import AnatomyViewer from './components/AnatomyViewer';
 import CameraFeed from './components/CameraFeed';
 import GestureStatus from './components/GestureStatus';
@@ -40,6 +40,11 @@ export default function App() {
       document.body.classList.remove('theme-light');
     }
   }, [theme]);
+
+  const [showLabels, setShowLabels] = useState(() => localStorage.getItem('bio_sim_labels') === 'on');
+  useEffect(() => {
+    localStorage.setItem('bio_sim_labels', showLabels ? 'on' : 'off');
+  }, [showLabels]);
 
   const isLight = theme === 'light';
   const t = TRANSLATIONS[language] || TRANSLATIONS.en;
@@ -140,6 +145,8 @@ export default function App() {
         setIsChatbotOpen((prev) => !prev);
       } else if (e.key === 'q' || e.key === 'Q') {
         handleToggleQuiz();
+      } else if (e.key === 'l' || e.key === 'L') {
+        setShowLabels((prev) => !prev);
       }
     };
 
@@ -199,6 +206,7 @@ export default function App() {
           language={language}
           onPick={quiz && !isFinished(quiz) ? (key) => setQuiz((prev) => prev && answer(prev, key)) : null}
           showCard={!quiz || isFinished(quiz)}
+          showLabels={showLabels && (!quiz || isFinished(quiz))}
         />
       </div>
 
@@ -229,6 +237,26 @@ export default function App() {
         t={t}
       />
 
+      {/* The labels would give the answers of the quiz away, so their switch is hidden too */}
+      {!quiz && (
+        <button
+          onClick={() => setShowLabels((prev) => !prev)}
+          aria-pressed={showLabels}
+          title={t.labels.toggle}
+          className={`absolute top-34 right-4 sm:right-6 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs backdrop-blur-md cursor-pointer transition-colors ${
+            showLabels
+              ? isLight
+                ? 'bg-cyan-50 border-cyan-500 text-cyan-800'
+                : 'bg-cyan-950/80 border-cyan-400 text-cyan-200'
+              : isLight
+                ? 'bg-white/90 border-slate-200 text-slate-700 hover:border-cyan-500'
+                : 'bg-slate-950/80 border-slate-700 text-slate-300 hover:border-cyan-500'
+          }`}
+        >
+          <Tag className="w-3.5 h-3.5" /> {t.labels.title}
+        </button>
+      )}
+
       {quiz && (
         <div className="absolute top-34 right-4 sm:right-6 z-30">
           <QuizPanel
@@ -243,7 +271,7 @@ export default function App() {
       )}
 
       {/* Floating Left UI HUD: Gesture Status */}
-      <div className={`absolute top-34 left-6 z-20 max-w-sm ${quiz ? 'hidden lg:block' : ''}`}>
+      <div className={`absolute top-34 left-6 z-20 max-w-sm ${quiz || showLabels ? 'hidden lg:block' : ''}`}>
         <GestureStatus
           currentGesture={activeGesture}
           confidence={gestureConfidence}

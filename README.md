@@ -61,6 +61,7 @@ Two rules hold everywhere: **video never leaves the browser** (tracking runs in 
 - **Raycast inspector:** point at a structure to highlight and name it.
 - **AI assistant:** a context-aware chat that knows the current organ and its telemetry; local Ollama, with offline fallback answers.
 - **Bilingual:** English ⇄ Bangla interface and assistant.
+- **Labels:** the name of every part beside the model, with a line that follows it while it turns.
 - **Quiz:** find the named part in the 3D model; a hint after two wrong tries, and the parts to practise at the end (English and Bangla).
 - **Also works without a webcam:** mouse, touch and keyboard shortcuts.
 
@@ -74,6 +75,7 @@ Two rules hold everywhere: **video never leaves the browser** (tracking runs in 
 | `E` | Signature reaction (same as ✌️) |
 | `C` | Open or close the AI assistant |
 | `Q` | Start or end the quiz |
+| `L` | Show or hide the names of the parts |
 
 ## Screenshots
 
