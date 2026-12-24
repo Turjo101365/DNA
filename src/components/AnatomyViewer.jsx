@@ -161,6 +161,7 @@ export default function AnatomyViewer({
             }
           }
         });
+        loadedGlbMesh.scale.x *= -1; // the file holds a left-handed helix; B-DNA is right-handed
         loadedGlbMesh.visible = false;
         mainAnchorGroup.add(loadedGlbMesh);
       },

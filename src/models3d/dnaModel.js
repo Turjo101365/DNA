@@ -118,7 +118,7 @@ export function createProceduralDNA(interactiveMeshes = []) {
     animateUnwind: (unwindFactor) => {
       const twist = (1 - unwindFactor * 0.95) * 0.35;
       rungs.forEach((rungData) => {
-        const angle = rungData.index * twist;
+        const angle = -rungData.index * twist; // B-DNA is a right-handed helix
         const y = rungData.y;
 
         const x1 = Math.cos(angle) * radius;
