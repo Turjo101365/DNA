@@ -159,9 +159,11 @@ Dividing by hand size keeps gestures working at any distance from the camera.
 | Check | Command | Result |
 |---|---|---|
 | Production build (12 Dec 2026) | `npm run build` | Pass |
+| Unit tests (24 Dec 2026) | `npm test` | 36 pass: gesture detector, 3D controls, Ollama streaming, translations |
+| Lint (24 Dec 2026) | `npm run lint` | 0 errors |
 | Live app | Open the Render URL | Heart, brain, lungs, visceral, DNA and Bangla views load |
 
-There is no automated test suite yet.
+CI (`.github/workflows/ci.yml`) runs the lint, the tests and the build on every push and pull request.
 
 ## Quick start
 
@@ -169,6 +171,8 @@ There is no automated test suite yet.
 npm install
 npm run dev        # allow the webcam for gestures
 npm run build      # production build in dist/
+npm test           # unit tests (Vitest)
+npm run lint       # ESLint
 ```
 
 Optional AI assistant: install Ollama and run `ollama run llama3.2:3b`; the dev server proxies `/api/ollama` to `http://127.0.0.1:11434`.
