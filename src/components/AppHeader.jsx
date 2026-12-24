@@ -1,13 +1,15 @@
-import { Activity, Bot, Moon, Pause, Play, RotateCcw, Sun } from 'lucide-react';
+import { Activity, Bot, GraduationCap, Moon, Pause, Play, RotateCcw, Sun } from 'lucide-react';
 
 /** The header with the global controls. */
 export function AppHeader({
   fps,
   handleReset,
   handleToggleAutoRotate,
+  handleToggleQuiz,
   isAutoRotate,
   isChatbotOpen,
   isLight,
+  isQuizOpen,
   language,
   setIsChatbotOpen,
   setLanguage,
@@ -24,7 +26,7 @@ export function AppHeader({
       }`}
     >
       {/* Project Branding */}
-      <div className="pointer-events-auto flex items-center gap-3">
+      <div className="pointer-events-auto flex items-center gap-3 min-w-0">
         <div
           className={`flex items-center justify-center w-10 h-10 rounded-xl border transition-all ${
             isLight
@@ -37,7 +39,7 @@ export function AppHeader({
         <div>
           <div className="flex items-center gap-2">
             <h1
-              className={`text-sm sm:text-base font-extrabold tracking-wider ${
+              className={`hidden sm:block text-sm sm:text-base font-extrabold tracking-wider ${
                 language === 'bn' ? 'font-bangla' : "font-['Orbitron']"
               } bg-gradient-to-r ${
                 isLight
@@ -58,7 +60,7 @@ export function AppHeader({
             </span>
           </div>
           <p
-            className={`text-[11px] font-medium tracking-wide ${
+            className={`hidden sm:block text-[11px] font-medium tracking-wide ${
               language === 'bn' ? 'font-bangla' : "font-['Rajdhani']"
             } ${isLight ? 'text-slate-600' : 'text-slate-400'}`}
           >
@@ -68,7 +70,7 @@ export function AppHeader({
       </div>
 
       {/* Global Toolbar Controls */}
-      <div className="pointer-events-auto flex items-center gap-2">
+      <div className="pointer-events-auto flex items-center gap-1 sm:gap-2 shrink-0">
         {/* FPS Badge */}
         <div
           className={`hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-mono shadow-md ${
@@ -85,7 +87,7 @@ export function AppHeader({
         <button
           onClick={handleToggleAutoRotate}
           title={isAutoRotate ? 'Pause Auto-Spin' : 'Resume Auto-Spin'}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border transition-all text-xs font-mono cursor-pointer shadow-md ${
+          className={`flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl border transition-all text-xs font-mono cursor-pointer shadow-md ${
             isLight
               ? 'bg-white/90 border-slate-200 text-slate-700 hover:text-cyan-700 hover:border-cyan-400'
               : 'bg-slate-900/80 border-slate-700 text-slate-300 hover:text-cyan-300 hover:border-cyan-500/60'
@@ -103,7 +105,7 @@ export function AppHeader({
         <button
           onClick={handleReset}
           title="Reset 3D Orientation and Zoom"
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border transition-all text-xs font-mono cursor-pointer shadow-md ${
+          className={`flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl border transition-all text-xs font-mono cursor-pointer shadow-md ${
             isLight
               ? 'bg-white/90 border-slate-200 text-slate-700 hover:text-cyan-700 hover:border-cyan-400'
               : 'bg-slate-900/80 border-slate-700 text-slate-300 hover:text-cyan-300 hover:border-cyan-500/60'
@@ -113,11 +115,31 @@ export function AppHeader({
           <span className="hidden md:inline">{t.reset}</span>
         </button>
 
+        {/* Quiz Toggle */}
+        <button
+          onClick={handleToggleQuiz}
+          title={t.quiz.open}
+          aria-label={t.quiz.title}
+          aria-pressed={isQuizOpen}
+          className={`flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl border transition-all text-xs font-mono cursor-pointer shadow-md ${
+            isQuizOpen
+              ? isLight
+                ? 'bg-cyan-600 border-cyan-600 text-white'
+                : 'bg-cyan-500/30 border-cyan-400 text-cyan-300'
+              : isLight
+                ? 'bg-white/90 border-slate-200 text-slate-700 hover:text-cyan-700 hover:border-cyan-400'
+                : 'bg-slate-900/80 border-slate-700 text-slate-300 hover:text-cyan-300 hover:border-cyan-500/60'
+          }`}
+        >
+          <GraduationCap className="w-3.5 h-3.5" />
+          <span className="hidden md:inline">{t.quiz.title}</span>
+        </button>
+
         {/* AI Organ Chatbot Toggle Button */}
         <button
           onClick={() => setIsChatbotOpen((prev) => !prev)}
           title={language === 'bn' ? 'অর্গান এআই চ্যাটবট খুলুন (Ollama)' : 'Open Organ AI Chatbot (Ollama)'}
-          className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl border transition-all text-xs font-mono cursor-pointer shadow-md ${
+          className={`relative flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl border transition-all text-xs font-mono cursor-pointer shadow-md ${
             isChatbotOpen
               ? 'bg-gradient-to-r from-cyan-500/30 to-blue-500/30 border-cyan-400 text-cyan-300 shadow-[0_0_15px_rgba(0,240,255,0.4)]'
               : isLight

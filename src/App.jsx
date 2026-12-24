@@ -8,6 +8,9 @@ import OrganAIChatbot from './components/OrganAIChatbot';
 import { DNAControls } from './controls/dnaControls';
 import { detectMultiHandGesture, GESTURES } from './handTracking/gestureDetector';
 import { TRANSLATIONS } from './i18n/translations';
+import QuizPanel from './components/QuizPanel';
+import { PARTS } from './anatomy/parts';
+import { answer, isFinished, skip, startQuiz } from './quiz/quiz';
 import { AppHeader } from './components/AppHeader.jsx';
 import { SystemSelector } from './components/SystemSelector.jsx';
 
@@ -57,6 +60,12 @@ export default function App() {
   const [sensitivity] = useState(3.2);
   const [fps, setFps] = useState(60);
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
+
+  // The quiz asks about the system on screen, so another system starts a new round
+  const [quiz, setQuiz] = useState(null);
+  const newQuiz = (organ) => startQuiz(organ, Object.keys(PARTS[organ]));
+  if (quiz && quiz.organ !== activeOrgan) setQuiz(newQuiz(activeOrgan));
+  const handleToggleQuiz = () => setQuiz((prev) => (prev ? null : newQuiz(activeOrgan)));
 
   // FPS Counter
   useEffect(() => {
@@ -129,6 +138,8 @@ export default function App() {
         controlsRef.current.onSpecialAction?.();
       } else if (e.key === 'c' || e.key === 'C') {
         setIsChatbotOpen((prev) => !prev);
+      } else if (e.key === 'q' || e.key === 'Q') {
+        handleToggleQuiz();
       }
     };
 
@@ -186,6 +197,8 @@ export default function App() {
           useGlbModel={useGlbModel}
           theme={theme}
           language={language}
+          onPick={quiz && !isFinished(quiz) ? (key) => setQuiz((prev) => prev && answer(prev, key)) : null}
+          showCard={!quiz || isFinished(quiz)}
         />
       </div>
 
@@ -194,9 +207,11 @@ export default function App() {
         fps={fps}
         handleReset={handleReset}
         handleToggleAutoRotate={handleToggleAutoRotate}
+        handleToggleQuiz={handleToggleQuiz}
         isAutoRotate={isAutoRotate}
         isChatbotOpen={isChatbotOpen}
         isLight={isLight}
+        isQuizOpen={Boolean(quiz)}
         language={language}
         setIsChatbotOpen={setIsChatbotOpen}
         setLanguage={setLanguage}
@@ -214,8 +229,21 @@ export default function App() {
         t={t}
       />
 
+      {quiz && (
+        <div className="absolute top-34 right-4 sm:right-6 z-30">
+          <QuizPanel
+            quiz={quiz}
+            onSkip={() => setQuiz(skip)}
+            onRestart={() => setQuiz(newQuiz(activeOrgan))}
+            onClose={() => setQuiz(null)}
+            theme={theme}
+            language={language}
+          />
+        </div>
+      )}
+
       {/* Floating Left UI HUD: Gesture Status */}
-      <div className="absolute top-34 left-6 z-20 max-w-sm">
+      <div className={`absolute top-34 left-6 z-20 max-w-sm ${quiz ? 'hidden lg:block' : ''}`}>
         <GestureStatus
           currentGesture={activeGesture}
           confidence={gestureConfidence}

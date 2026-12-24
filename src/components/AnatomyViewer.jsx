@@ -19,12 +19,20 @@ export default function AnatomyViewer({
   lungBreathRate = 16,
   useGlbModel = true,
   theme = 'dark',
-  language = 'en'
+  language = 'en',
+  onPick = null,
+  showCard = true
 }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
 
   const [hoveredData, setHoveredData] = useState(null);
+
+  // The scene is built once, so its click handler reads the newest onPick from here
+  const onPickRef = useRef(onPick);
+  useEffect(() => {
+    onPickRef.current = onPick;
+  }, [onPick]);
 
   // References to dynamic model controllers and scene context
   const modelsRef = useRef({});
@@ -182,7 +190,7 @@ export default function AnatomyViewer({
     const raycaster = new THREE.Raycaster();
     const mouseVector = new THREE.Vector2();
 
-    const handlePointerMoveRaycast = (e) => {
+    const partAt = (e) => {
       const rect = canvas.getBoundingClientRect();
       mouseVector.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       mouseVector.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -201,28 +209,32 @@ export default function AnatomyViewer({
 
       const intersects = raycaster.intersectObjects(visibleCandidates, true);
 
-      if (intersects.length > 0) {
-        const info = partOf(intersects[0].object)?.info;
+      return intersects.length > 0 ? partOf(intersects[0].object) : null;
+    };
 
-        if (info) {
-          setHoveredData({
-            ...info,
-            clientX: e.clientX,
-            clientY: e.clientY
-          });
-          return;
-        }
-      }
-      setHoveredData(null);
+    const handlePointerMoveRaycast = (e) => {
+      const part = partAt(e);
+      setHoveredData(part ? { ...part.info, clientX: e.clientX, clientY: e.clientY } : null);
     };
 
     // 7. Mouse/Touch Fallback Events
-    const onMouseDown = (e) => controls?.onPointerDown(e);
+    let pressedAt = null;
+    const onMouseDown = (e) => {
+      pressedAt = { x: e.clientX, y: e.clientY };
+      controls?.onPointerDown(e);
+    };
     const onMouseMove = (e) => {
       controls?.onPointerMove(e);
       handlePointerMoveRaycast(e);
     };
-    const onMouseUp = (e) => controls?.onPointerUp(e);
+    const onMouseUp = (e) => {
+      controls?.onPointerUp(e);
+      // A press that hardly moves is a click on a part; anything longer turns the model
+      const isClick = pressedAt && Math.hypot(e.clientX - pressedAt.x, e.clientY - pressedAt.y) < 6;
+      pressedAt = null;
+      const part = isClick && onPickRef.current ? partAt(e) : null;
+      if (part) onPickRef.current(part.key);
+    };
     const onWheel = (e) => controls?.onWheel(e);
 
     canvas.addEventListener('pointerdown', onMouseDown);
@@ -392,7 +404,7 @@ export default function AnatomyViewer({
       <canvas ref={canvasRef} className="w-full h-full block" />
 
       {/* Hover Anatomical Inspection Hologram Card */}
-      {hoveredData && (
+      {showCard && hoveredData && (
         <AnatomyCard hoveredData={hoveredData} isLight={isLight} tViewer={tViewer} />
       )}
     </div>

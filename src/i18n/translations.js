@@ -38,6 +38,55 @@ export const TRANSLATIONS = {
       }
     },
 
+    // Short names of the parts in the models
+    parts: {
+      Left_Ventricle: 'Left ventricle',
+      Right_Ventricle: 'Right ventricle',
+      Left_Atrium: 'Left atrium',
+      Right_Atrium: 'Right atrium',
+      Aorta_Arch: 'Aorta',
+      Pulmonary_Trunk: 'Pulmonary trunk',
+      Vena_Cava: 'Vena cava',
+      Coronary_Vessels: 'Coronary vessels',
+      Frontal_Lobe: 'Frontal lobe',
+      Parietal_Lobe: 'Parietal lobe',
+      Temporal_Lobe: 'Temporal lobe',
+      Occipital_Lobe: 'Occipital lobe',
+      Cerebellum: 'Cerebellum',
+      Brainstem: 'Brainstem',
+      Trachea: 'Trachea',
+      Bronchial_Tree: 'Bronchial tree',
+      Right_Lung: 'Right lung',
+      Left_Lung: 'Left lung',
+      Alveoli_Clusters: 'Alveoli',
+      Diaphragm: 'Diaphragm',
+      Liver: 'Liver',
+      Gallbladder: 'Gallbladder',
+      Stomach: 'Stomach',
+      Left_Kidney: 'Left kidney',
+      Right_Kidney: 'Right kidney',
+      Adrenal_Glands: 'Adrenal glands',
+      Ureters: 'Ureters',
+      A: 'Adenine (A)',
+      T: 'Thymine (T)',
+      G: 'Guanine (G)',
+      C: 'Cytosine (C)'
+    },
+
+    quiz: {
+      title: 'Quiz',
+      open: 'Find the parts of this organ',
+      find: 'Click on this part:',
+      right: 'Right:',
+      wrong: 'No, that is:',
+      skip: 'Skip',
+      restart: 'New round',
+      close: 'End the quiz',
+      score: 'Found at the first try:',
+      practise: 'Practise these:',
+      perfect: 'Every part found at the first try!'
+    },
+
     // Bottom Navigation Hints
     hints: {
       drag: '🖱️ Drag to rotate',
@@ -208,6 +257,55 @@ export const TRANSLATIONS = {
         label: 'ডিএনএ হেলিক্স',
         sub: 'জিনগত সংকেত'
       }
+    },
+
+    // Short names of the parts in the models
+    parts: {
+      Left_Ventricle: 'বাম নিলয়',
+      Right_Ventricle: 'ডান নিলয়',
+      Left_Atrium: 'বাম অলিন্দ',
+      Right_Atrium: 'ডান অলিন্দ',
+      Aorta_Arch: 'মহাধমনি',
+      Pulmonary_Trunk: 'ফুসফুসীয় ধমনি',
+      Vena_Cava: 'মহাশিরা',
+      Coronary_Vessels: 'করোনারি রক্তনালি',
+      Frontal_Lobe: 'ফ্রন্টাল লোব',
+      Parietal_Lobe: 'প্যারাইটাল লোব',
+      Temporal_Lobe: 'টেম্পোরাল লোব',
+      Occipital_Lobe: 'অক্সিপিটাল লোব',
+      Cerebellum: 'সেরিবেলাম',
+      Brainstem: 'ব্রেইনস্টেম',
+      Trachea: 'শ্বাসনালি (ট্রাকিয়া)',
+      Bronchial_Tree: 'ব্রঙ্কাসের শাখা',
+      Right_Lung: 'ডান ফুসফুস',
+      Left_Lung: 'বাম ফুসফুস',
+      Alveoli_Clusters: 'বায়ুথলি (অ্যালভিওলাই)',
+      Diaphragm: 'মধ্যচ্ছদা',
+      Liver: 'যকৃৎ',
+      Gallbladder: 'পিত্তথলি',
+      Stomach: 'পাকস্থলী',
+      Left_Kidney: 'বাম বৃক্ক',
+      Right_Kidney: 'ডান বৃক্ক',
+      Adrenal_Glands: 'অ্যাড্রিনাল গ্রন্থি',
+      Ureters: 'ইউরেটার',
+      A: 'অ্যাডেনিন (A)',
+      T: 'থাইমিন (T)',
+      G: 'গুয়ানিন (G)',
+      C: 'সাইটোসিন (C)'
+    },
+
+    quiz: {
+      title: 'কুইজ',
+      open: 'এই অঙ্গের অংশগুলো খুঁজুন',
+      find: 'এই অংশে ক্লিক করুন:',
+      right: 'সঠিক:',
+      wrong: 'না, এটি:',
+      skip: 'বাদ দিন',
+      restart: 'নতুন রাউন্ড',
+      close: 'কুইজ শেষ করুন',
+      score: 'প্রথম চেষ্টায় পেয়েছেন:',
+      practise: 'এগুলো আবার দেখুন:',
+      perfect: 'সব অংশ প্রথম চেষ্টাতেই পেয়েছেন!'
     },
 
     // Bottom Navigation Hints
