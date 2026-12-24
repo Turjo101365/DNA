@@ -49,6 +49,11 @@ export class DNAControls {
     this.isFrozen = false;
   }
 
+  /** Zooms by a step, for example 0.35 for closer and -0.35 for further away */
+  zoomBy(step) {
+    this.targetScale = Math.min(this.maxScale, Math.max(this.minScale, this.targetScale + step));
+  }
+
   toggleAutoRotate() {
     this.autoRotate = !this.autoRotate;
   }

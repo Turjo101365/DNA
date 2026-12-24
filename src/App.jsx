@@ -12,6 +12,7 @@ import QuizPanel from './components/QuizPanel';
 import { PARTS } from './anatomy/parts';
 import { answer, isFinished, skip, startQuiz } from './quiz/quiz';
 import { AppHeader } from './components/AppHeader.jsx';
+import VoiceControl from './components/VoiceControl.jsx';
 import { SystemSelector } from './components/SystemSelector.jsx';
 
 export default function App() {
@@ -182,6 +183,25 @@ export default function App() {
     setIsAutoRotate(controlsRef.current.autoRotate);
   };
 
+  const setAutoRotate = (on) => {
+    if (controlsRef.current.autoRotate !== on) handleToggleAutoRotate();
+  };
+
+  const handleVoiceCommand = (action) => {
+    const actions = {
+      ZOOM_IN: () => controlsRef.current.zoomBy(0.35),
+      ZOOM_OUT: () => controlsRef.current.zoomBy(-0.35),
+      SPIN_ON: () => setAutoRotate(true),
+      SPIN_OFF: () => setAutoRotate(false),
+      RESET: handleReset,
+      LABELS_ON: () => setShowLabels(true),
+      LABELS_OFF: () => setShowLabels(false),
+      QUIZ: handleToggleQuiz
+    };
+    if (actions[action]) actions[action]();
+    else handleOrganChange(action);
+  };
+
   const handleOrganChange = (id) => {
     setActiveOrgan(id);
     controlsRef.current.reset();
@@ -237,28 +257,31 @@ export default function App() {
         t={t}
       />
 
-      {/* The labels would give the answers of the quiz away, so their switch is hidden too */}
-      {!quiz && (
-        <button
-          onClick={() => setShowLabels((prev) => !prev)}
-          aria-pressed={showLabels}
-          title={t.labels.toggle}
-          className={`absolute top-34 right-4 sm:right-6 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs backdrop-blur-md cursor-pointer transition-colors ${
-            showLabels
-              ? isLight
-                ? 'bg-cyan-50 border-cyan-500 text-cyan-800'
-                : 'bg-cyan-950/80 border-cyan-400 text-cyan-200'
-              : isLight
-                ? 'bg-white/90 border-slate-200 text-slate-700 hover:border-cyan-500'
-                : 'bg-slate-950/80 border-slate-700 text-slate-300 hover:border-cyan-500'
-          }`}
-        >
-          <Tag className="w-3.5 h-3.5" /> {t.labels.title}
-        </button>
-      )}
+      {/* Voice and label switches. The labels would give the answers of the quiz away, so their switch is hidden then */}
+      <div className="absolute top-34 right-4 sm:right-6 z-30 flex flex-col-reverse sm:flex-row items-end sm:items-start gap-2">
+        <VoiceControl onCommand={handleVoiceCommand} isLight={isLight} language={language} />
+        {!quiz && (
+          <button
+            onClick={() => setShowLabels((prev) => !prev)}
+            aria-pressed={showLabels}
+            title={t.labels.toggle}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs backdrop-blur-md cursor-pointer transition-colors ${
+              showLabels
+                ? isLight
+                  ? 'bg-cyan-50 border-cyan-500 text-cyan-800'
+                  : 'bg-cyan-950/80 border-cyan-400 text-cyan-200'
+                : isLight
+                  ? 'bg-white/90 border-slate-200 text-slate-700 hover:border-cyan-500'
+                  : 'bg-slate-950/80 border-slate-700 text-slate-300 hover:border-cyan-500'
+            }`}
+          >
+            <Tag className="w-3.5 h-3.5" /> {t.labels.title}
+          </button>
+        )}
+      </div>
 
       {quiz && (
-        <div className="absolute top-34 right-4 sm:right-6 z-30">
+        <div className="absolute top-46 right-4 sm:right-6 z-20">
           <QuizPanel
             quiz={quiz}
             onSkip={() => setQuiz(skip)}

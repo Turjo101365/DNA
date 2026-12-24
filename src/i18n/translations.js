@@ -73,6 +73,21 @@ export const TRANSLATIONS = {
       C: 'Cytosine (C)'
     },
 
+    voice: {
+      title: 'Voice',
+      listening: 'Listening',
+      toggle: 'Control the simulator with your voice. Your browser may send the sound to its speech service.',
+      examples: 'Say “show the lungs”, “zoom in” or “show labels”',
+      unknown: 'not a command',
+      errors: {
+        'not-allowed': 'Allow the microphone in the browser to use your voice.',
+        'service-not-allowed': 'This browser does not allow speech recognition.',
+        'audio-capture': 'No microphone was found.',
+        network: 'Speech recognition could not be reached. Check the connection.',
+        'language-not-supported': 'This browser does not understand this language.',
+        other: 'Speech recognition stopped.'
+      }
+    },
     labels: { title: 'Labels', toggle: 'Show or hide the names of the parts (L)' },
 
     quiz: {
@@ -296,6 +311,21 @@ export const TRANSLATIONS = {
       C: 'সাইটোসিন (C)'
     },
 
+    voice: {
+      title: 'কণ্ঠ',
+      listening: 'শুনছি',
+      toggle: 'কথা বলে সিমুলেটর চালান। ব্রাউজার শব্দ তার স্পিচ সেবায় পাঠাতে পারে।',
+      examples: 'বলুন “ফুসফুস দেখাও”, “বড় করো” বা “নাম দেখাও”',
+      unknown: 'এটি কোনো নির্দেশ নয়',
+      errors: {
+        'not-allowed': 'কণ্ঠ ব্যবহার করতে ব্রাউজারে মাইক্রোফোনের অনুমতি দিন।',
+        'service-not-allowed': 'এই ব্রাউজার কথা শনাক্ত করতে দেয় না।',
+        'audio-capture': 'কোনো মাইক্রোফোন পাওয়া যায়নি।',
+        network: 'কথা শনাক্ত করার সেবায় পৌঁছানো যায়নি। সংযোগ দেখুন।',
+        'language-not-supported': 'এই ব্রাউজার এই ভাষা বোঝে না।',
+        other: 'কথা শনাক্ত করা বন্ধ হয়ে গেছে।'
+      }
+    },
     labels: { title: 'নাম', toggle: 'অংশগুলোর নাম দেখান বা লুকান (L)' },
 
     quiz: {
