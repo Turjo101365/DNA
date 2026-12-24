@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { buildSystemPrompt, readNdjsonStream, streamOllamaChat } from '../ollamaService.js';
+import { buildSystemPrompt, getOfflineOrganKnowledge, readNdjsonStream, streamOllamaChat } from '../ollamaService.js';
 
 /** A Response-like body that delivers the given strings as separate network chunks */
 const bodyOf = (chunks) => {
@@ -88,5 +88,21 @@ describe('buildSystemPrompt', () => {
 
   it('falls back to the heart for an unknown organ', () => {
     expect(buildSystemPrompt('SPLEEN')).toContain('Heart (Cardiovascular System)');
+  });
+});
+
+describe('getOfflineOrganKnowledge', () => {
+  const bangla = /[\u0980-\u09FF]/;
+
+  it('answers in the language of the question', () => {
+    expect(getOfflineOrganKnowledge('What does the kidney do?')).not.toMatch(bangla);
+    expect(getOfflineOrganKnowledge('Is the skin an organ?')).not.toMatch(bangla);
+    expect(getOfflineOrganKnowledge('kidney er kaj ki')).toMatch(bangla);
+    expect(getOfflineOrganKnowledge('কিডনি কী করে?')).toMatch(bangla);
+  });
+
+  it('finds the organ in the question', () => {
+    const lungs = getOfflineOrganKnowledge('', 'LUNGS');
+    expect(getOfflineOrganKnowledge('How do the lungs work?', 'HEART')).toBe(lungs);
   });
 });

@@ -518,7 +518,8 @@ export function getOfflineOrganKnowledge(query = '', activeOrgan = 'HEART') {
     targetOrgan = 'DNA';
   }
 
-  const isBengali = /[\u0980-\u09FF]/.test(query) || q.includes('koro') || q.includes('bolo') || q.includes('ki') || q.includes('kemne');
+  // Whole words only: "ki" (what) is also in "kidney" and "skin"
+  const isBengali = /[\u0980-\u09FF]|\b(koro|bolo|ki|kemne)\b/.test(q);
   const knowledge = OFFLINE_ORGAN_KNOWLEDGE[targetOrgan] || OFFLINE_ORGAN_KNOWLEDGE.HEART;
 
   return isBengali ? knowledge.bn : knowledge.en;
