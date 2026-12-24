@@ -138,7 +138,7 @@ export function createRespiratoryLungs(interactiveMeshes = []) {
   const ringGeo = new THREE.TorusGeometry(0.26, 0.035, 8, 20, Math.PI * 1.6);
   ringGeo.rotateX(Math.PI / 2);
   for (let i = 0; i < 9; i++) {
-    const ring = new THREE.Mesh(ringGeo, ringMat);
+    const ring = registerLungPart(new THREE.Mesh(ringGeo, ringMat), 'Trachea');
     ring.position.set(0, 1.0 + i * 0.23, 0);
     tracheaGroup.add(ring);
   }
@@ -166,14 +166,14 @@ export function createRespiratoryLungs(interactiveMeshes = []) {
     new THREE.Vector3(1.5, 0.6, -0.1),
     new THREE.Vector3(1.8, 1.1, -0.05)
   );
-  bronchialGroup.add(new THREE.Mesh(new THREE.TubeGeometry(rb1, 10, 0.09, 8, false), bronchiMat));
+  bronchialGroup.add(registerLungPart(new THREE.Mesh(new THREE.TubeGeometry(rb1, 10, 0.09, 8, false), bronchiMat), 'Bronchial_Tree'));
 
   const rb2 = new THREE.QuadraticBezierCurve3(
     new THREE.Vector3(1.1, 0.0, -0.15),
     new THREE.Vector3(1.5, -0.5, -0.1),
     new THREE.Vector3(1.7, -1.2, -0.15)
   );
-  bronchialGroup.add(new THREE.Mesh(new THREE.TubeGeometry(rb2, 10, 0.09, 8, false), bronchiMat));
+  bronchialGroup.add(registerLungPart(new THREE.Mesh(new THREE.TubeGeometry(rb2, 10, 0.09, 8, false), bronchiMat), 'Bronchial_Tree'));
 
   // Left Main Bronchus (More horizontal due to aortic arch)
   const leftBronchusCurve = new THREE.CatmullRomCurve3([
@@ -182,6 +182,7 @@ export function createRespiratoryLungs(interactiveMeshes = []) {
     new THREE.Vector3(-1.2, 0.1, -0.2)
   ]);
   const leftBronchus = new THREE.Mesh(new THREE.TubeGeometry(leftBronchusCurve, 16, 0.15, 12, false), bronchiMat);
+  registerLungPart(leftBronchus, 'Bronchial_Tree');
   bronchialGroup.add(leftBronchus);
 
   // Secondary branches left
@@ -190,14 +191,14 @@ export function createRespiratoryLungs(interactiveMeshes = []) {
     new THREE.Vector3(-1.6, 0.7, -0.1),
     new THREE.Vector3(-1.8, 1.2, -0.05)
   );
-  bronchialGroup.add(new THREE.Mesh(new THREE.TubeGeometry(lb1, 10, 0.085, 8, false), bronchiMat));
+  bronchialGroup.add(registerLungPart(new THREE.Mesh(new THREE.TubeGeometry(lb1, 10, 0.085, 8, false), bronchiMat), 'Bronchial_Tree'));
 
   const lb2 = new THREE.QuadraticBezierCurve3(
     new THREE.Vector3(-1.2, 0.1, -0.2),
     new THREE.Vector3(-1.6, -0.6, -0.15),
     new THREE.Vector3(-1.8, -1.3, -0.2)
   );
-  bronchialGroup.add(new THREE.Mesh(new THREE.TubeGeometry(lb2, 10, 0.085, 8, false), bronchiMat));
+  bronchialGroup.add(registerLungPart(new THREE.Mesh(new THREE.TubeGeometry(lb2, 10, 0.085, 8, false), bronchiMat), 'Bronchial_Tree'));
 
   lungsGroup.add(bronchialGroup);
 
@@ -256,7 +257,36 @@ export function createRespiratoryLungs(interactiveMeshes = []) {
   lungsGroup.add(leftLungGroup);
 
   // ==========================================
-  // 5. MUSCULAR DIAPHRAGM DOME
+  // 5. ALVEOLI (one enlarged cluster on each lung; real ones are too small to see)
+  // ==========================================
+  const alveoliMat = new THREE.MeshStandardMaterial({
+    color: 0xf9a8d4,
+    roughness: 0.35,
+    metalness: 0.1,
+    emissive: 0x9d174d,
+    emissiveIntensity: 0.35
+  });
+  const alveolusGeo = new THREE.SphereGeometry(0.13, 12, 12);
+  const addAlveoli = (lungGroup, x, y, z) => {
+    for (let i = 0; i < 16; i++) {
+      // Points spread evenly over a small ball, like grapes
+      const height = 1 - (2 * i + 1) / 16;
+      const around = i * Math.PI * (3 - Math.sqrt(5));
+      const ringRadius = Math.sqrt(1 - height * height);
+      const alveolus = new THREE.Mesh(alveolusGeo, alveoliMat);
+      alveolus.position.set(
+        x + 0.24 * ringRadius * Math.cos(around),
+        y + 0.24 * height,
+        z + 0.24 * ringRadius * Math.sin(around)
+      );
+      lungGroup.add(registerLungPart(alveolus, 'Alveoli_Clusters'));
+    }
+  };
+  addAlveoli(rightLungGroup, 1.75, -1.15, 0.9);
+  addAlveoli(leftLungGroup, -1.75, -1.0, 0.85);
+
+  // ==========================================
+  // 6. MUSCULAR DIAPHRAGM DOME
   // ==========================================
   const diaphragmGeo = new THREE.CylinderGeometry(2.8, 3.2, 0.4, 24);
   const diaphragmMesh = new THREE.Mesh(diaphragmGeo, diaphragmMat);
@@ -265,7 +295,7 @@ export function createRespiratoryLungs(interactiveMeshes = []) {
   lungsGroup.add(diaphragmMesh);
 
   // ==========================================
-  // 6. AIRWAY GAS EXCHANGE PARTICLES
+  // 7. AIRWAY GAS EXCHANGE PARTICLES
   // ==========================================
   const particleCount = 220;
   const gasGeo = new THREE.BufferGeometry();
