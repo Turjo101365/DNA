@@ -73,6 +73,8 @@ export const TRANSLATIONS = {
       C: 'Cytosine (C)'
     },
 
+    labels: { title: 'Labels', toggle: 'Show or hide the names of the parts (L)' },
+
     quiz: {
       title: 'Quiz',
       open: 'Find the parts of this organ',
@@ -293,6 +295,8 @@ export const TRANSLATIONS = {
       G: 'গুয়ানিন (G)',
       C: 'সাইটোসিন (C)'
     },
+
+    labels: { title: 'নাম', toggle: 'অংশগুলোর নাম দেখান বা লুকান (L)' },
 
     quiz: {
       title: 'কুইজ',

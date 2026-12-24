@@ -7,9 +7,11 @@ import { createNeuralBrain } from '../models3d/brainModel';
 import { createRespiratoryLungs } from '../models3d/lungsModel';
 import { createVisceralOrgans } from '../models3d/visceralModel';
 import { createProceduralDNA } from '../models3d/dnaModel';
+import { findAnchors } from '../anatomy/labels';
 import { partOf } from '../anatomy/parts';
 import { TRANSLATIONS } from '../i18n/translations';
 import { AnatomyCard } from './anatomy/AnatomyCard.jsx';
+import { PartLabels } from './anatomy/PartLabels.jsx';
 
 export default function AnatomyViewer({
   controls,
@@ -21,12 +23,17 @@ export default function AnatomyViewer({
   theme = 'dark',
   language = 'en',
   onPick = null,
-  showCard = true
+  showCard = true,
+  showLabels = false
 }) {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
 
   const [hoveredData, setHoveredData] = useState(null);
+
+  // Where the labels of every system point at, and the function that moves them each frame
+  const [anchors, setAnchors] = useState({});
+  const drawLabelsRef = useRef(null);
 
   // The scene is built once, so its click handler reads the newest onPick from here
   const onPickRef = useRef(onPick);
@@ -140,6 +147,15 @@ export default function AnatomyViewer({
     const visceralGroup = createVisceralOrgans(interactiveMeshes);
     const proceduralDnaGroup = createProceduralDNA(interactiveMeshes);
 
+    setAnchors(
+      Object.fromEntries(
+        ['HEART', 'BRAIN', 'LUNGS', 'VISCERAL', 'DNA'].map((organ) => [
+          organ,
+          findAnchors(interactiveMeshes.filter((mesh) => mesh.userData.organType === organ))
+        ])
+      )
+    );
+
     mainAnchorGroup.add(heartGroup);
     mainAnchorGroup.add(brainGroup);
     mainAnchorGroup.add(lungsGroup);
@@ -172,6 +188,11 @@ export default function AnatomyViewer({
         loadedGlbMesh.scale.x *= -1; // the file holds a left-handed helix; B-DNA is right-handed
         loadedGlbMesh.visible = false;
         mainAnchorGroup.add(loadedGlbMesh);
+        if (useGlbModel) {
+          const bases = [];
+          loadedGlbMesh.traverse((child) => child.userData.organType === 'DNA' && bases.push(child));
+          setAnchors((prev) => ({ ...prev, DNA: findAnchors(bases) }));
+        }
       },
       undefined,
       (err) => console.warn('GLB load fallback to procedural:', err)
@@ -301,6 +322,7 @@ export default function AnatomyViewer({
       }
 
       renderer.render(scene, camera);
+      drawLabelsRef.current?.(camera);
     };
 
     animate();
@@ -402,6 +424,17 @@ export default function AnatomyViewer({
       className="relative w-full h-full overflow-hidden select-none cursor-grab active:cursor-grabbing"
     >
       <canvas ref={canvasRef} className="w-full h-full block" />
+
+      {showLabels && anchors[activeOrgan] && (
+        <PartLabels
+          key={activeOrgan}
+          anchors={anchors[activeOrgan]}
+          drawRef={drawLabelsRef}
+          names={(TRANSLATIONS[language] || TRANSLATIONS.en).parts}
+          isLight={isLight}
+          language={language}
+        />
+      )}
 
       {/* Hover Anatomical Inspection Hologram Card */}
       {showCard && hoveredData && (
