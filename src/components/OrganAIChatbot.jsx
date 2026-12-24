@@ -163,7 +163,6 @@ export default function OrganAIChatbot({
   isOpen,
   onClose,
   activeOrgan = 'HEART',
-  onSelectOrgan,
   telemetry = {},
   theme = 'dark',
   language = 'en'
