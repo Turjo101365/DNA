@@ -105,16 +105,15 @@ export default function App() {
   const [heartBpm, setHeartBpm] = useState(72);
   const [brainWaveMode, setBrainWaveMode] = useState('Beta');
   const [lungBreathRate, setLungBreathRate] = useState(16);
-  const [dnaUnwind, setDnaUnwind] = useState(0);
 
   // System & Tracking State
   const [activeGesture, setActiveGesture] = useState(GESTURES.NONE);
   const [gestureConfidence, setGestureConfidence] = useState(0);
   const [handsCount, setHandsCount] = useState(0);
   const [isCameraEnabled, setIsCameraEnabled] = useState(true);
-  const [useGlbModel, setUseGlbModel] = useState(true);
+  const [useGlbModel] = useState(true);
   const [isAutoRotate, setIsAutoRotate] = useState(true);
-  const [sensitivity, setSensitivity] = useState(3.2);
+  const [sensitivity] = useState(3.2);
   const [fps, setFps] = useState(60);
   const [isChatbotOpen, setIsChatbotOpen] = useState(false);
 
@@ -489,7 +488,6 @@ export default function App() {
           currentGesture={activeGesture}
           confidence={gestureConfidence}
           handsCount={handsCount}
-          isCameraActive={isCameraEnabled}
           activeOrgan={activeOrgan}
           theme={theme}
           language={language}
@@ -506,7 +504,6 @@ export default function App() {
           onBrainWaveModeChange={setBrainWaveMode}
           lungBreathRate={lungBreathRate}
           onLungBreathRateChange={setLungBreathRate}
-          dnaUnwind={dnaUnwind}
           onDnaUnwindToggle={() => controlsRef.current.toggleUnwind()}
           theme={theme}
           language={language}
@@ -551,12 +548,10 @@ export default function App() {
         isOpen={isChatbotOpen}
         onClose={() => setIsChatbotOpen(false)}
         activeOrgan={activeOrgan}
-        onSelectOrgan={handleOrganChange}
         telemetry={{
           heartBpm,
           brainWaveMode,
-          lungBreathRate,
-          dnaUnwind
+          lungBreathRate
         }}
         theme={theme}
         language={language}
