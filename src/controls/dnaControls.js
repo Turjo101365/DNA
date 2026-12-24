@@ -33,6 +33,7 @@ export class DNAControls {
 
     // Mouse fallback state
     this.isDragging = false;
+    this.isPanning = false;
     this.lastMousePos = { x: 0, y: 0 };
 
     // Dynamic special action callback (e.g. Explode skeleton, Cardiac pulse, Synapse trigger)
@@ -198,21 +199,26 @@ export class DNAControls {
     );
   }
 
-  // Per-frame physics update
-  update(delta = 0.016) {
-    const lerpSpeed = 0.12;
+  // Per-frame physics update. `delta` is the frame time in seconds; every rate below is tuned
+  // for 60 fps and scaled by it, so the motion feels the same on 30, 60, 120 or 144 Hz screens.
+  update(delta = 1 / 60) {
+    // A long pause (background tab, debugger) must not fling the model on the next frame
+    const frames = Math.min(Math.max(delta, 0), 0.1) * 60;
+    const ease = (perFrame) => 1 - Math.pow(1 - perFrame, frames);
+    const lerpSpeed = ease(0.12);
 
     if (!this.isFrozen) {
       // Idle auto-rotation when not actively being manipulated
       if (this.autoRotate && !this.isDragging && !this.lastPalmCenter) {
-        this.targetRotation.y += this.autoRotateSpeed;
+        this.targetRotation.y += this.autoRotateSpeed * frames;
       }
 
       // Decay velocity inertia
-      this.targetRotation.x += this.rotationVelocity.x;
-      this.targetRotation.y += this.rotationVelocity.y;
-      this.rotationVelocity.x *= 0.92;
-      this.rotationVelocity.y *= 0.92;
+      this.targetRotation.x += this.rotationVelocity.x * frames;
+      this.targetRotation.y += this.rotationVelocity.y * frames;
+      const decay = Math.pow(0.92, frames);
+      this.rotationVelocity.x *= decay;
+      this.rotationVelocity.y *= decay;
     }
 
     // Clamp pitch to avoid extreme flips
@@ -229,7 +235,7 @@ export class DNAControls {
     this.position.y += (this.targetPosition.y - this.position.y) * lerpSpeed;
     this.position.z += (this.targetPosition.z - this.position.z) * lerpSpeed;
 
-    this.unwindFactor += (this.targetUnwindFactor - this.unwindFactor) * 0.06;
+    this.unwindFactor += (this.targetUnwindFactor - this.unwindFactor) * ease(0.06);
 
     return {
       rotation: this.rotation,
